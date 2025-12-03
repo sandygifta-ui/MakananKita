@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MakananKita - Belanja Makanan Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">🍔 MakananKita</a>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Cari makanan favoritmu...">
+                <button class="search-btn" onclick="searchProducts()">Cari</button>
+            </div>
+            <div class="cart-icon" onclick="openCart()">
+                🛒 Keranjang
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="banner">
+        <h1>Selamat Datang di MakananKita</h1>
+        <p>Belanja makanan favorit dengan mudah dan cepat!</p>
+    </div>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2>Kategori Makanan</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterByCategory('Makanan Cepat Saji')">
+                <div class="category-icon">🍔</div>
+                <div>Makanan Cepat Saji</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Makanan Tradisional')">
+                <div class="category-icon">🍜</div>
+                <div>Makanan</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Minuman')">
+                <div class="category-icon">🥤</div>
+                <div>Minuman</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Snack')">
+                <div class="category-icon">🍿</div>
+                <div>Snack</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Buah')">
+                <div class="category-icon">🍎</div>
+                <div>Buah</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Semua')">
+                <div class="category-icon">🍽️</div>
+                <div>Semua</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products">
+        <h2>Produk Terlaris</h2>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-modal" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total" id="cartTotal" style="display: none;">
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span class="total-amount" id="totalAmount">Rp 0</span>
+                    </div>
+                    <button class="checkout-btn" onclick="openPayment()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pilih Metode Pembayaran</h2>
+                <button class="close-modal" onclick="closePayment()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="dana">
+                        <div class="payment-icon">💳</div>
+                        <div>
+                            <div class="payment-name">DANA</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">E-Wallet</div>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="gopay">
+                        <div class="payment-icon">💰</div>
+                        <div>
+                            <div class="payment-name">GoPay</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">E-Wallet</div>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="qris">
+                        <div class="payment-icon">📱</div>
+                        <div>
+                            <div class="payment-name">QRIS</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">Scan QR Code</div>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="bca">
+                        <div class="payment-icon">🏦</div>
+                        <div>
+                            <div class="payment-name">BCA Virtual Account</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">Transfer Bank</div>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod">
+                        <div class="payment-icon">💵</div>
+                        <div>
+                            <div class="payment-name">COD (Cash on Delivery)</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">Bayar di Tempat</div>
+                        </div>
+                    </label>
+                </div>
+                <button class="confirm-payment-btn" onclick="confirmPayment()">Konfirmasi Pembayaran</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 MakananKita. All rights reserved.</p>
+        <p>Belanja makanan online dengan mudah, cepat, dan aman!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
